@@ -427,8 +427,15 @@ the syncaction mode and percent complete, run:
 # lvs -a -o name,raid_sync_action,sync_percent
 .EE
 .P
-After scrubbing is complete, to display the number of inconsistent blocks
-found, run:
+The
+.B raid_mismatch_count
+value remains
+.B 0
+until a scrubbing operation
+(\fB--syncaction check\fP or \fB--syncaction repair\fP)
+has been run.  Activating or reactivating the LV, or checking the sync
+percentage alone, does not update this count.  After scrubbing is
+complete, display the number of inconsistent blocks found with:
 .P
 .EX
 # lvs -o name,raid_mismatch_count
