@@ -295,3 +295,27 @@ not grep 'cache_settings' existing7.conf
 not grep 'migration_threshold' existing7.conf
 grep 'verbose=0' existing7.conf
 
+# Single-element arrays must keep brackets (RHEL-338488)
+cat > array1.conf <<'EOF'
+activation {
+}
+EOF
+lvmconfig --edit 'activation/volume_list=[ "@host" ]' --file array1.conf
+grep 'volume_list=\["@host"\]' array1.conf
+
+# Multi-element arrays continue to keep brackets
+cat > array2.conf <<'EOF'
+activation {
+}
+EOF
+lvmconfig --edit 'activation/volume_list=[ "vg1", "vg2" ]' --file array2.conf
+grep 'volume_list=\["vg1","vg2"\]' array2.conf
+
+# Round-trip a single-element array without collapsing to a scalar
+cat > array3.conf <<'EOF'
+activation {
+	volume_list=[ "@host" ]
+}
+EOF
+lvmconfig --input array3.conf --output array3.out
+grep 'volume_list=\["@host"\]' array3.out

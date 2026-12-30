@@ -736,6 +736,12 @@ static struct dm_config_value *_value(struct parser *p)
 			h->type = DM_CFG_EMPTY_ARRAY;
 		}
 
+		/*
+		 * Remember that the value was written as an array so that a
+		 * single-element array is not rewritten as a scalar on output.
+		 */
+		h->format_flags |= DM_CONFIG_VALUE_FMT_COMMON_ARRAY;
+
 	} else
 		if (!(h = _type(p)))
 			return_NULL;
